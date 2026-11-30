@@ -15,4 +15,4 @@ jobs:
     timeout-minutes: 3
     steps:
       - name: Chiama wp-cron.php
-        run: curl -fsS -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" --max-time 120 "https://www.iz0jny.it/wp-cron.php"
+        run: curl -4 -fsS --retry 2 --connect-timeout 20 -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" --max-time 120 "https://www.iz0jny.it/wp-cron.php"
