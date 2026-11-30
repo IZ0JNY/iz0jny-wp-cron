@@ -1,0 +1,18 @@
+name: WordPress cron www.iz0jny.it
+
+# Fa partire le operazioni programmate di WordPress (aggiornamenti automatici,
+# backup, ecc.), che sul sito sono disattivate di default (DISABLE_WP_CRON).
+# Nessuna password: chiama solo l'indirizzo pubblico wp-cron.php.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Chiama wp-cron.php
+        run: curl -fsS -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" --max-time 120 "https://www.iz0jny.it/wp-cron.php"
